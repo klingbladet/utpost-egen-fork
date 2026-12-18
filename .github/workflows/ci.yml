@@ -316,7 +316,7 @@ jobs:
               # Anropet går genom nginx i client-containern – svarar health med rätt sha är hela kedjan uppe.
               LIVE=$(curl -fsS --max-time 20 "$URL/api/health" 2>/dev/null | sed -n 's/.*"sha":"\([^"]*\)".*/\1/p' || true)
               # …och den revision som svarar ska vara den sista (client-uppdateringen), inte mellanrevisionen.
-              REV=$(az containerapp show --name "$APP" --resource-group "$RG" --query properties.latestReadyRevisionName --output tsv 2>/dev/null || true)
+              REV=$(az containerapp show --name "$APP --resource-group "$RG" --query properties.latestReadyRevisionName --output tsv 2>/dev/null || true)
               if [ "$LIVE" = "$GITHUB_SHA" ] && [ "${REV##*--}" = "$TAG" ]; then
                 echo "✅ $URL kör $GITHUB_SHA (revision $REV)"
                 exit 0
